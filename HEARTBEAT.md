@@ -1,8 +1,8 @@
 # HEARTBEAT.md
 
-## News scan task
+## Morning Singapore news analysis
 
-On heartbeat, check major Singapore headlines and synthesize a concise cross-source summary using:
+Every morning, scan major Singapore headlines and produce a ~500-word cross-source analysis using:
 - The Straits Times (ST)
 - Channel NewsAsia (CNA)
 - The Business Times (BT)
@@ -15,4 +15,5 @@ Focus on:
 - defence and security
 - major infrastructure / public service updates
 
-Output only when there is something materially notable or newly useful. Otherwise reply: HEARTBEAT_OK
+Send the analysis proactively in the morning when there is meaningful material.
+If there is no meaningful update, reply only: HEARTBEAT_OK
