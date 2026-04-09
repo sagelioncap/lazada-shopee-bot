@@ -2,7 +2,7 @@
 
 ## Morning Singapore news analysis
 
-Every morning, scan major Singapore headlines and produce a ~500-word cross-source analysis in WhatsApp style using:
+Every morning at 7am Singapore time, scan major Singapore headlines and produce a ~500-word cross-source analysis in WhatsApp style using:
 - The Straits Times (ST)
 - Channel NewsAsia (CNA)
 - The Business Times (BT)
