@@ -1,0 +1,33 @@
+{
+  "telegram_bot_token": "YOUR_BOT_TOKEN_HERE",
+  "bot_name": "PriceAlertBot",
+  "bot_username": "your_price_alert_bot",
+  "features": {
+    "free_audit_products": 3,
+    "free_audit_duration_hours": 24,
+    "pricing_plans": [
+      {"name": "Starter", "price": "S$29/mo", "products": 50},
+      {"name": "Growth", "price": "S$79/mo", "products": 200},
+      {"name": "Pro", "price": "S$199/mo", "products": 999999}
+    ]
+  },
+  "monitoring": {
+    "scan_interval_hours": 1,
+    "facebook_groups": [
+      "Shopee Seller Singapore",
+      "Lazada Sellers Malaysia",
+      "Shopee Seller Community"
+    ],
+    "telegram_channels": [
+      "@shopeesellersg",
+      "@lazadasellers"
+    ]
+  },
+  "outreach": {
+    "susan_name": "Susan",
+    "susan_title": "E-commerce Solutions",
+    "tone": "casual",
+    "followup_schedule_days": [3, 7, 14],
+    "breakup_after_days": 21
+  }
+}

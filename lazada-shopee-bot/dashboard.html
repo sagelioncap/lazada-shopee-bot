@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Susan's Outreach Dashboard</title>
+    <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-regular-rounded/css/uicons-regular-rounded.css">
+    <style>
+        :root {
+            --bg: #0f1115;
+            --bg-elevated: #181b21;
+            --bg-card: rgba(24, 27, 33, 0.6);
+            --text: #e8e6e3;
+            --text-secondary: #8b8f96;
+            --text-muted: #5a5e66;
+            --accent: #7dd3c0;
+            --accent-soft: rgba(125, 211, 192, 0.15);
+            --accent-glow: rgba(125, 211, 192, 0.3);
+            --border: rgba(255, 255, 255, 0.08);
+            --border-hover: rgba(255, 255, 255, 0.15);
+            --success: #7dd3c0;
+            --warning: #d4a843;
+            --danger: #e06c6c;
+            --glass: rgba(24, 27, 33, 0.4);
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Courier New', Courier, monospace;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        .container { max-width: 1400px; margin: 0 auto; padding: 32px; }
+        
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 24px 0 32px;
+            margin-bottom: 32px;
+        }
+        .header-left h1 { 
+            font-size: 28px; 
+            font-weight: 600; 
+            margin-bottom: 4px;
+            letter-spacing: -0.01em;
+        }
+        .header-left .subtitle {
+            font-size: 14px;
+            color: var(--text-secondary);
+            font-weight: 400;
+        }
+        .header-stats {
+            display: flex;
+            gap: 40px;
+        }
+        .stat-box {
+            text-align: left;
+        }
+        .stat-box .number {
+            font-size: 32px;
+            font-weight: 600;
+            color: var(--accent);
+            line-height: 1;
+        }
+        .stat-box .label {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 4px;
+            letter-spacing: 0.02em;
+        }
+        
+        /* Grid Layout */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+        
+        /* Cards */
+        .card {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 24px;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(12px);
+        }
+        .card:hover {
+            border-color: var(--border-hover);
+            box-shadow: 0 0 40px rgba(125, 211, 192, 0.05);
+        }
+        .card h2 {
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            letter-spacing: 0.03em;
+            color: var(--text-secondary);
+        }
+        
+        /* Opportunity List */
+        .opportunity {
+            background: var(--bg-elevated);
+            border-radius: 14px;
+            padding: 20px;
+            margin-bottom: 12px;
+            border: 1px solid var(--border);
+            transition: all 0.2s;
+        }
+        .opportunity:hover {
+            border-color: var(--border-hover);
+        }
+        .opportunity.score-high { border-left: 3px solid var(--danger); }
+        .opportunity.score-med { border-left: 3px solid var(--warning); }
+        .opportunity.score-low { border-left: 3px solid var(--success); }
+        
+        .opp-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .opp-score {
+            background: var(--accent-soft);
+            color: var(--accent);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 500;
+        }
+        .opp-meta {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+        .opp-text {
+            font-size: 14px;
+            color: var(--text);
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+        .opp-keywords {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+        .keyword {
+            background: var(--glass);
+            color: var(--text-secondary);
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            border: 1px solid var(--border);
+        }
+        
+        /* Draft Reply Box */
+        .draft-box {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px;
+            margin-top: 12px;
+        }
+        .draft-box h4 {
+            font-size: 11px;
+            color: var(--accent);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            font-weight: 500;
+        }
+        .draft-text {
+            font-size: 13px;
+            color: var(--text-secondary);
+            white-space: pre-wrap;
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+        .draft-actions {
+            display: flex;
+            gap: 8px;
+        }
+        .btn {
+            padding: 8px 16px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 500;
+            transition: all 0.2s;
+            font-family: 'Courier New', Courier, monospace;
+            letter-spacing: 0.02em;
+        }
+        .btn-primary {
+            background: var(--accent-soft);
+            color: var(--accent);
+            border: 1px solid var(--accent);
+        }
+        .btn-primary:hover { 
+            background: var(--accent); 
+            color: var(--bg);
+            box-shadow: 0 0 16px var(--accent-glow);
+        }
+        .btn-secondary {
+            background: var(--glass);
+            color: var(--text-secondary);
+            border: 1px solid var(--border);
+        }
+        .btn-secondary:hover { 
+            background: var(--bg-elevated); 
+            color: var(--text);
+        }
+        
+        /* Lead Pipeline */
+        .pipeline {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 24px;
+            gap: 12px;
+        }
+        .pipeline-stage {
+            flex: 1;
+            text-align: center;
+            padding: 20px 12px;
+            background: var(--bg-elevated);
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            transition: all 0.2s;
+        }
+        .pipeline-stage.active {
+            background: var(--accent-soft);
+            border-color: var(--accent);
+            box-shadow: 0 0 20px var(--accent-glow);
+        }
+        .stage-count {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--text);
+        }
+        .pipeline-stage.active .stage-count {
+            color: var(--accent);
+        }
+        .stage-name {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 6px;
+            letter-spacing: 0.03em;
+        }
+        
+        /* Lead List */
+        .lead-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .lead-item:last-child { border-bottom: none; }
+        .lead-info h4 {
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 2px;
+            color: var(--text);
+        }
+        .lead-info .lead-meta {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+        .lead-status {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 500;
+            background: var(--glass);
+            color: var(--text-secondary);
+            border: 1px solid var(--border);
+        }
+        .status-new { background: rgba(74, 124, 155, 0.15); color: #7dd3c0; border-color: rgba(125, 211, 192, 0.3); }
+        .status-contacted { background: rgba(154, 124, 74, 0.15); color: #d4a843; border-color: rgba(212, 168, 67, 0.3); }
+        .status-engaged { background: rgba(74, 155, 94, 0.15); color: #7dd3c0; border-color: rgba(125, 211, 192, 0.3); }
+        .status-audit_sent { background: rgba(124, 74, 155, 0.15); color: #a855f7; border-color: rgba(168, 85, 247, 0.3); }
+        .status-converted { background: rgba(45, 122, 62, 0.15); color: #7dd3c0; border-color: rgba(125, 211, 192, 0.3); }
+        
+        /* Follow-up Alerts */
+        .alert-box {
+            background: var(--accent-soft);
+            border: 1px solid var(--accent-light);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 24px;
+        }
+        .alert-box h3 {
+            color: var(--accent);
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        .followup-list {
+            list-style: none;
+        }
+        .followup-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid var(--accent-light);
+            font-size: 14px;
+            color: var(--text);
+        }
+        .followup-list li:last-child { border-bottom: none; }
+        
+        /* Quick Actions */
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 20px;
+        }
+        .action-card {
+            background: var(--bg-elevated);
+            border-radius: 14px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 1px solid var(--border);
+        }
+        .action-card:hover {
+            border-color: var(--accent);
+            background: var(--accent-soft);
+            box-shadow: 0 0 24px var(--accent-glow);
+        }
+        .action-icon {
+            font-size: 24px;
+            margin-bottom: 8px;
+            color: var(--accent);
+        }
+        .action-title {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+        .action-card:hover .action-title {
+            color: var(--accent);
+        }
+        
+        /* Full Width Sections */
+        .full-width {
+            grid-column: 1 / -1;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+            .header-stats {
+                flex-direction: column;
+                gap: 20px;
+            }
+            .pipeline {
+                flex-direction: column;
+                gap: 8px;
+            }
+            .quick-actions {
+                grid-template-columns: 1fr;
+            }
+            .header h1 {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-left">
+                <h1>Overview</h1>
+                <p class="subtitle">Susan's Outreach Dashboard</p>
+            </div>
+            <div class="header-right">
+                <div class="header-stats">
+                    <div class="stat-box">
+                        <div class="number" id="stat-new-opps">0</div>
+                        <div class="label">New Opportunities</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="number" id="stat-leads-today">0</div>
+                        <div class="label">Leads Today</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="number" id="stat-conversion">0%</div>
+                        <div class="label">Conversion Rate</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="number" id="stat-followups">0</div>
+                        <div class="label">Need Follow-up</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Follow-up Alerts -->
+        <div class="alert-box" id="followup-alerts" style="display: none;">
+            <h3><i class="fi fi-rr-bell"></i> Follow-up Needed</h3>
+            <ul class="followup-list" id="followup-list"></ul>
+        </div>
+        
+        <!-- Dashboard Grid -->
+        <div class="dashboard-grid">
+            <!-- Opportunities -->
+            <div class="card">
+                <h2><i class="fi fi-rr-flame"></i> Hot Opportunities</h2>
+                <div id="opportunities-list"></div>
+            </div>
+            
+            <!-- Pipeline -->
+            <div class="card">
+                <h2><i class="fi fi-rr-chart-pie-alt"></i> Lead Pipeline</h2>
+                <div class="pipeline">
+                    <div class="pipeline-stage" id="stage-new">
+                        <div class="stage-count" id="count-new">0</div>
+                        <div class="stage-name">New</div>
+                    </div>
+                    <div class="pipeline-stage" id="stage-contacted">
+                        <div class="stage-count" id="count-contacted">0</div>
+                        <div class="stage-name">Contacted</div>
+                    </div>
+                    <div class="pipeline-stage" id="stage-engaged">
+                        <div class="stage-count" id="count-engaged">0</div>
+                        <div class="stage-name">Engaged</div>
+                    </div>
+                    <div class="pipeline-stage" id="stage-audit">
+                        <div class="stage-count" id="count-audit">0</div>
+                        <div class="stage-name">Audit Sent</div>
+                    </div>
+                    <div class="pipeline-stage" id="stage-converted">
+                        <div class="stage-count" id="count-converted">0</div>
+                        <div class="stage-name">Converted</div>
+                    </div>
+                </div>
+                <div id="recent-leads"></div>
+            </div>
+            
+            <!-- Quick Actions -->
+            <div class="card full-width">
+                <h2><i class="fi fi-rr-bolt"></i> Quick Actions</h2>
+                <div class="quick-actions">
+                    <div class="action-card" onclick="scanGroups()">
+                        <div class="action-icon"><i class="fi fi-rr-search"></i></div>
+                        <div class="action-title">Scan Groups</div>
+                    </div>
+                    <div class="action-card" onclick="generateDigest()">
+                        <div class="action-icon"><i class="fi fi-rr-document"></i></div>
+                        <div class="action-title">Daily Digest</div>
+                    </div>
+                    <div class="action-card" onclick="exportLeads()">
+                        <div class="action-icon"><i class="fi fi-rr-upload"></i></div>
+                        <div class="action-title">Export Leads</div>
+                    </div>
+                    <div class="action-card" onclick="postValue()">
+                        <div class="action-icon"><i class="fi fi-rr-lightbulb-on"></i></div>
+                        <div class="action-title">Post Value Tip</div>
+                    </div>
+                    <div class="action-card" onclick="viewTemplates()">
+                        <div class="action-icon"><i class="fi fi-rr-comment-text"></i></div>
+                        <div class="action-title">Reply Templates</div>
+                    </div>
+                    <div class="action-card" onclick="settings()">
+                        <div class="action-icon"><i class="fi fi-rr-settings"></i></div>
+                        <div class="action-title">Settings</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Demo data - replace with actual API calls
+        const demoOpportunities = [
+            {
+                id: "opp_001",
+                score: 8,
+                source: "Facebook: Shopee Sellers SG",
+                author: "Lim Ah Boy",
+                text: "Anyone here lose sales when competitor drops price mid-week? I keep finding out too late...",
+                type: ["pricing"],
+                keywords: ["competitor", "price drop", "lose sales"],
+                timestamp: "2 hours ago"
+            },
+            {
+                id: "opp_002",
+                score: 6,
+                source: "Telegram: @lazadasellers",
+                author: "Sarah Tan",
+                text: "Manual order processing taking too long. Anyone using automation for fulfillment?",
+                type: ["fulfillment"],
+                keywords: ["manual", "automation", "fulfillment"],
+                timestamp: "4 hours ago"
+            },
+            {
+                id: "opp_003",
+                score: 5,
+                source: "Facebook: E-commerce Malaysia",
+                author: "Raj Kumar",
+                text: "How do you track competitor flash sales? Checking manually every day is exhausting.",
+                type: ["pricing"],
+                keywords: ["competitor", "flash sales", "manual"],
+                timestamp: "6 hours ago"
+            }
+        ];
+
+        const demoLeads = [
+            { id: "tg_001", name: "John Tan", status: "engaged", source: "telegram", lastContact: "2h ago" },
+            { id: "fb_002", name: "Mary Lee", status: "audit_sent", source: "facebook", lastContact: "1d ago" },
+            { id: "tg_003", name: "Ahmed S", status: "contacted", source: "telegram", lastContact: "3d ago" },
+            { id: "fb_004", name: "Lisa Wong", status: "new", source: "facebook", lastContact: "5h ago" }
+        ];
+
+        // Load data
+        function loadDashboard() {
+            renderOpportunities();
+            renderPipeline();
+            renderStats();
+            checkFollowups();
+        }
+        
+        // Helper: get current date in friendly format
+        function getTodayString() {
+            const d = new Date();
+            return d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
+        }
+
+        function renderOpportunities() {
+            const container = document.getElementById('opportunities-list');
+            container.innerHTML = '';
+            
+            demoOpportunities.forEach(opp => {
+                const scoreClass = opp.score >= 7 ? 'score-high' : opp.score >= 5 ? 'score-med' : 'score-low';
+                const draftReply = generateDraftReply(opp);
+                
+                const html = `
+                    <div class="opportunity ${scoreClass}">
+                        <div class="opp-header">
+                            <strong>${opp.source}</strong>
+                            <span class="opp-score">Score: ${opp.score}</span>
+                        </div>
+                        <div class="opp-meta">${opp.author} • ${opp.timestamp}</div>
+                        <div class="opp-text">${opp.text}</div>
+                        <div class="opp-keywords">
+                            ${opp.keywords.map(k => `<span class="keyword">${k}</span>`).join('')}
+                        </div>
+                        <div class="draft-box">
+                            <h4>📝 Suggested Reply</h4>
+                            <div class="draft-text">${draftReply}</div>
+                            <div class="draft-actions">
+                                <button class="btn btn-primary" onclick="useDraft('${opp.id}')">Use This</button>
+                                <button class="btn btn-secondary" onclick="editDraft('${opp.id}')">Edit</button>
+                                <button class="btn btn-secondary" onclick="skipOpp('${opp.id}')">Skip</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += html;
+            });
+        }
+
+        function generateDraftReply(opp) {
+            const name = opp.author.split(' ')[0];
+            if (opp.type.includes('pricing')) {
+                return `Hey ${name}! 👋\\n\\nSaw your post about pricing struggles. Quick tip: pick your top 5 competitors (the ones who actually steal your sales), not all of them.\\n\\nIf you want, I can run a quick free check on 3 competitor products - just DM me the links and I'll show you exactly what instant price alerts look like. No obligation!`;
+            } else {
+                return `Hey ${name}! 👋\\n\\nYour post about fulfillment caught my eye. Manual processing is a real time sink.\\n\\nA few sellers I know automated their workflow and cut processing time by ~80%. Happy to show you how - DM me if curious!`;
+            }
+        }
+
+        function renderPipeline() {
+            const stages = ['new', 'contacted', 'engaged', 'audit_sent', 'converted'];
+            stages.forEach(stage => {
+                const count = demoLeads.filter(l => l.status === stage).length;
+                document.getElementById(`count-${stage === 'audit_sent' ? 'audit' : stage}`).textContent = count;
+            });
+            
+            // Recent leads
+            const recentContainer = document.getElementById('recent-leads');
+            recentContainer.innerHTML = '<h3 style="margin-top: 20px; font-size: 16px;">Recent Leads</h3>';
+            demoLeads.slice(0, 3).forEach(lead => {
+                recentContainer.innerHTML += `
+                    <div class="lead-item">
+                        <div class="lead-info">
+                            <h4>${lead.name}</h4>
+                            <div class="lead-meta">${lead.source} • ${lead.lastContact}</div>
+                        </div>
+                        <span class="lead-status status-${lead.status}">${lead.status.replace('_', ' ')}</span>
+                    </div>
+                `;
+            });
+        }
+
+        function renderStats() {
+            document.getElementById('stat-new-opps').textContent = demoOpportunities.length;
+            document.getElementById('stat-leads-today').textContent = demoLeads.length;
+            document.getElementById('stat-conversion').textContent = '12%';
+            document.getElementById('stat-followups').textContent = demoLeads.filter(l => l.status === 'contacted').length;
+        }
+
+        function checkFollowups() {
+            const needFollowup = demoLeads.filter(l => l.status === 'contacted');
+            if (needFollowup.length > 0) {
+                const alerts = document.getElementById('followup-alerts');
+                const list = document.getElementById('followup-list');
+                alerts.style.display = 'block';
+                list.innerHTML = needFollowup.map(l => `
+                    <li><strong>${l.name}</strong> - Last contact ${l.lastContact} 
+                        <button class="btn btn-primary" style="margin-left: 10px;" onclick="sendFollowup('${l.id}')">Send Follow-up</button>
+                    </li>
+                `).join('');
+            }
+        }
+
+    <script src="dashboard.js"></script>
+</body>
+</html>
